@@ -50,7 +50,8 @@ a { color: inherit; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; background: #1b1612 center / cover no-repeat; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.05) 35%, rgba(0,0,0,.72) 100%); }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.4) 35%, rgba(0,0,0,.78) 100%); }
+.hero-inner { text-shadow: 0 1px 12px rgba(0,0,0,.45); }
 .hero-inner { position: relative; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(56px, 10vh, 110px); }
 .hero .kicker { font-family: var(--en); font-size: 14px; letter-spacing: .3em; opacity: .85; margin: 0 0 18px; }
 .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 5.4vw, 64px); line-height: 1.45; letter-spacing: .1em; margin: 0 0 20px; }
