@@ -320,8 +320,8 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .page-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 40px; border: 1px solid var(--ink); }
 .page-tabs button { font: inherit; font-family: var(--serif); font-size: 18px; letter-spacing: .1em; padding: 16px 10px; background: transparent; color: var(--ink); border: 0; cursor: pointer; }
 .page-tabs button + button { border-left: 1px solid var(--ink); }
-.page-tabs button small { display: block; font-family: var(--sans, inherit); font-size: 11px; letter-spacing: .04em; color: var(--ink-soft); margin-top: 2px; }
+.page-tabs button small { display: block; font-family: var(--en); font-size: 13px; letter-spacing: .3em; color: var(--wood); margin-top: 4px; }
 .page-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
-.page-tabs button[aria-selected="true"] small { color: rgba(255,255,255,.75); }
+.page-tabs button[aria-selected="true"] small { color: var(--wood-light); }
 .stock-empty { color: var(--ink-soft); }
 .more-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
