@@ -272,7 +272,11 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
   .spec-list { grid-template-columns: 1fr; }
   .spec, .spec + .spec { padding: 26px 0 8px; border-right: 0; border-top: 1px solid var(--line); }
   .flow-list { grid-template-columns: 1fr 1fr; }
-  .works-grid { grid-template-columns: 1fr; }
+  .works-grid { grid-template-columns: 1fr 1fr; gap: 22px 10px; }
+  .work figcaption { padding-top: 8px; }
+  .work .cat { font-size: 10px; letter-spacing: .06em; }
+  .work h3 { font-size: 14px; letter-spacing: .02em; line-height: 1.5; }
+  .work p { font-size: 11px; }
   .hero-cta .btn { flex: 1 1 100%; justify-content: center; }
   .concept-photos img:last-child { margin-top: 32px; }
   .photo-row { grid-template-columns: 1fr 1fr; }
@@ -326,3 +330,18 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .page-tabs button[aria-selected="true"] small { color: var(--wood-light); }
 .stock-empty { color: var(--ink-soft); }
 .more-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+/* ---------- works lightbox ---------- */
+.work .ph { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 200; background: #14110e; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 56px 12px 24px; color: #fff; }
+.lb.open { display: flex; }
+.lb img { max-width: 100%; max-height: 72vh; object-fit: contain; }
+.lb-cap { text-align: center; margin-top: 14px; }
+.lb-cap .cat { font-size: 11px; color: var(--wood-light); letter-spacing: .1em; }
+.lb-cap h3 { font-family: var(--serif); font-weight: 500; font-size: 18px; margin: 4px 0 2px; letter-spacing: .05em; }
+.lb-cap p { margin: 0; font-size: 13px; color: #cfc6ba; }
+.lb button { position: absolute; background: none; border: 0; color: #fff; font-size: 30px; cursor: pointer; padding: 10px 14px; line-height: 1; }
+.lb-close { top: 8px; right: 6px; }
+.lb-prev, .lb-next { top: 50%; transform: translateY(-50%); font-family: var(--en); }
+.lb-prev { left: 2px; } .lb-next { right: 2px; }
+.lb-count { position: absolute; top: 18px; left: 18px; font-family: var(--en); font-size: 13px; letter-spacing: .1em; color: #cfc6ba; }
+body.lb-on { overflow: hidden; }

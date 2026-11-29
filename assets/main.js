@@ -35,3 +35,44 @@ if (filter) {
   const initial = new URLSearchParams(location.search).get('cat');
   if (initial && filter.querySelector(`[data-cat="${initial}"]`)) apply(initial);
 }
+
+// works lightbox: tap a photo to view it large, swipe or arrows to move
+(function () {
+  const works = () => [...document.querySelectorAll('.works-grid .work')].filter(w => !w.hidden && w.offsetParent !== null);
+  if (!document.querySelector('.works-grid .work')) return;
+  const lb = document.createElement('div');
+  lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', '写真を拡大表示');
+  lb.innerHTML = '<span class="lb-count"></span><button class="lb-close" aria-label="閉じる">×</button><button class="lb-prev" aria-label="前の事例">‹</button><img alt=""><div class="lb-cap"><span class="cat"></span><h3></h3><p></p></div><button class="lb-next" aria-label="次の事例">›</button>';
+  document.body.appendChild(lb);
+  const img = lb.querySelector('img');
+  let list = [], i = 0;
+  const show = n => {
+    i = (n + list.length) % list.length;
+    const w = list[i], src = w.querySelector('img');
+    img.src = src.currentSrc || src.src; img.alt = src.alt;
+    lb.querySelector('.cat').textContent = (w.querySelector('.cat') || {}).textContent || '';
+    lb.querySelector('h3').textContent = (w.querySelector('h3') || {}).textContent || '';
+    lb.querySelector('.lb-cap p').textContent = (w.querySelector('.place') || {}).textContent || '';
+    lb.querySelector('.lb-count').textContent = (i + 1) + ' / ' + list.length;
+  };
+  const open = w => { list = works(); show(list.indexOf(w)); lb.classList.add('open'); document.body.classList.add('lb-on'); };
+  const close = () => { lb.classList.remove('open'); document.body.classList.remove('lb-on'); };
+  document.addEventListener('click', e => {
+    const ph = e.target.closest('.works-grid .work .ph');
+    if (ph) open(ph.closest('.work'));
+  });
+  lb.querySelector('.lb-close').onclick = close;
+  lb.querySelector('.lb-prev').onclick = () => show(i - 1);
+  lb.querySelector('.lb-next').onclick = () => show(i + 1);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === 'ArrowRight') show(i + 1);
+  });
+  let x0 = null;
+  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+  });
+})();
