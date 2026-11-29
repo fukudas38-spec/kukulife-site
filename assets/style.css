@@ -345,3 +345,4 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .lb-prev { left: 2px; } .lb-next { right: 2px; }
 .lb-count { position: absolute; top: 18px; left: 18px; font-family: var(--en); font-size: 13px; letter-spacing: .1em; color: #cfc6ba; }
 body.lb-on { overflow: hidden; }
+.nw { display: inline-block; }
