@@ -149,6 +149,12 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .filter button { font: inherit; font-size: 13px; padding: 8px 18px; background: transparent; border: 1px solid var(--line); cursor: pointer; color: var(--ink); }
 .filter button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .work[hidden] { display: none; }
+.work.is-more { display: none; }
+.works-more { text-align: center; margin-top: 40px; }
+.works-more[hidden] { display: none; }
+.btn-more { font: inherit; font-size: 14px; letter-spacing: .08em; padding: 14px 40px; min-width: 240px; background: transparent; border: 1px solid var(--ink); color: var(--ink); cursor: pointer; }
+.btn-more:hover { background: var(--ink); color: #fff; }
+.btn-more .more-count { margin-left: .6em; font-size: 12px; opacity: .7; }
 
 /* ---------- band ---------- */
 .band { position: relative; color: #fff; padding: 0; }

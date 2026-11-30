@@ -24,16 +24,37 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
 }), { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// works filter
+// works filter + "もっと見る" (phones show 12 at a time; wider screens show all)
 const filter = document.querySelector('.filter');
+const moreBox = document.querySelector('.works-more');
 if (filter) {
-  const apply = cat => {
-    filter.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
-    document.querySelectorAll('.work[data-cat]').forEach(w => { w.hidden = cat !== 'all' && w.dataset.cat !== cat; });
+  const phone = matchMedia('(max-width: 820px)');
+  const STEP = 12;
+  let cat = 'all', limit = STEP;
+  const render = () => {
+    const items = [...document.querySelectorAll('.works-grid .work[data-cat]')];
+    let n = 0;
+    items.forEach(w => {
+      w.hidden = cat !== 'all' && w.dataset.cat !== cat;
+      if (!w.hidden) n++;
+      w.classList.toggle('is-more', !w.hidden && phone.matches && n > limit);
+    });
+    if (moreBox) {
+      const rest = phone.matches ? Math.max(0, n - limit) : 0;
+      moreBox.hidden = rest === 0;
+      moreBox.querySelector('.more-count').textContent = '（残り' + rest + '件）';
+    }
+  };
+  const apply = c => {
+    cat = c; limit = STEP;
+    filter.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === c)));
+    render();
   };
   filter.addEventListener('click', e => { const b = e.target.closest('button'); if (b) apply(b.dataset.cat); });
+  if (moreBox) moreBox.querySelector('button').addEventListener('click', () => { limit += STEP; render(); });
+  phone.addEventListener('change', render);
   const initial = new URLSearchParams(location.search).get('cat');
-  if (initial && filter.querySelector(`[data-cat="${initial}"]`)) apply(initial);
+  apply(initial && filter.querySelector(`[data-cat="${initial}"]`) ? initial : 'all');
 }
 
 // works lightbox: tap a photo to view it large, swipe or arrows to move
