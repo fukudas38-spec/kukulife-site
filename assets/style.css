@@ -352,3 +352,6 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .lb-count { position: absolute; top: 18px; left: 18px; font-family: var(--en); font-size: 13px; letter-spacing: .1em; color: #cfc6ba; }
 body.lb-on { overflow: hidden; }
 .nw { display: inline-block; }
+
+.sister-site { margin: 36px 0 0; font-size: 14px; line-height: 1.9; color: var(--ink-soft); }
+.sister-site a { display: inline-block; margin-left: .3em; color: var(--wood); text-decoration: underline; text-underline-offset: 4px; }
