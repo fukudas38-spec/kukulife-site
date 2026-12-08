@@ -122,7 +122,8 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .who ul { list-style: none; margin: 0 0 28px; padding: 0; font-size: 14px; flex: 1; }
 .who li { padding: 10px 0 10px 22px; border-top: 1px solid var(--line-dark); position: relative; }
 .who li::before { content: ""; position: absolute; left: 2px; top: 23px; width: 8px; height: 1px; background: var(--wood-light); }
-.who .btn { align-self: flex-start; }
+.who ul { margin-bottom: 0; }
+.pro-cta { text-align: center; margin-top: clamp(36px, 5vw, 56px); }
 
 /* ---------- capability numbers ---------- */
 .spec-list { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
