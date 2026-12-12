@@ -315,7 +315,8 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .stock-card[hidden], .stock-card.is-more { display: none; }
 .stock-open { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .stock-open .ph { display: block; position: relative; overflow: hidden; background: #d9d0c3; }
-.stock-open .ph img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform .6s; }
+.stock-open .ph img { width: 100%; aspect-ratio: 4/3; object-fit: contain; display: block; transition: transform .6s; }
+.stock-open .ph { background: #e4ddd2; }
 .stock-open:hover .ph img { transform: scale(1.04); }
 .stock-open .ph .stock-status { position: absolute; left: 8px; top: 8px; }
 .stock-open .stock-no { display: block; font-size: 13px; margin: 10px 0 0; letter-spacing: .12em; }
@@ -329,6 +330,7 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .sd-box { position: relative; background: var(--paper); width: min(1040px, 100%); max-height: 100%; overflow-y: auto; padding: clamp(20px, 3vw, 40px); }
 .sd-close { position: sticky; top: 0; float: right; margin: -8px -8px 0 0; width: 44px; height: 44px; border: 0; background: var(--paper); font-size: 28px; line-height: 1; cursor: pointer; color: var(--ink); z-index: 1; }
 .sd-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: start; clear: both; }
+.sd .stock-main { aspect-ratio: auto; height: auto; max-height: 72vh; object-fit: contain; background: #e4ddd2; display: block; }
 .stock-main { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #d9d0c3; }
 .stock-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin-top: 6px; }
 .stock-thumbs button { padding: 0; border: 2px solid transparent; background: none; cursor: pointer; }
