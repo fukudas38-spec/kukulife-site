@@ -311,8 +311,24 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .stock-notice p { margin: 0 0 8px; } .stock-notice p:last-child { margin: 0; }
 .stock-notice strong { color: var(--ink); font-weight: 500; }
 .stock-notice a { color: var(--wood); }
-.stock-list { display: grid; gap: 64px; }
-.stock-item { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+.stock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px clamp(12px, 1.6vw, 20px); }
+.stock-card[hidden], .stock-card.is-more { display: none; }
+.stock-open { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.stock-open .ph { display: block; position: relative; overflow: hidden; background: #d9d0c3; }
+.stock-open .ph img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform .6s; }
+.stock-open:hover .ph img { transform: scale(1.04); }
+.stock-open .ph .stock-status { position: absolute; left: 8px; top: 8px; }
+.stock-open .stock-no { display: block; font-size: 13px; margin: 10px 0 0; letter-spacing: .12em; }
+.stock-name { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .05em; margin: 2px 0 4px; }
+.stock-size { display: block; font-size: 12px; color: var(--ink-soft); }
+.stock-price { display: block; font-size: 14px; margin-top: 2px; }
+.is-sold .stock-open .ph img { filter: grayscale(.6); opacity: .8; }
+/* 在庫の詳しい画面 */
+.sd { position: fixed; inset: 0; z-index: 200; background: rgba(20,17,14,.72); display: none; align-items: center; justify-content: center; padding: 24px; }
+.sd.open { display: flex; }
+.sd-box { position: relative; background: var(--paper); width: min(1040px, 100%); max-height: 100%; overflow-y: auto; padding: clamp(20px, 3vw, 40px); }
+.sd-close { position: sticky; top: 0; float: right; margin: -8px -8px 0 0; width: 44px; height: 44px; border: 0; background: var(--paper); font-size: 28px; line-height: 1; cursor: pointer; color: var(--ink); z-index: 1; }
+.sd-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: start; clear: both; }
 .stock-main { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #d9d0c3; }
 .stock-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin-top: 6px; }
 .stock-thumbs button { padding: 0; border: 2px solid transparent; background: none; cursor: pointer; }
@@ -320,7 +336,6 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .stock-thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
 .stock-status { display: inline-block; font-size: 12px; padding: 2px 10px; background: var(--wood); color: #fff; letter-spacing: .08em; }
 .is-sold .stock-status { background: var(--ink-soft); }
-.is-sold .stock-main { filter: grayscale(.6); opacity: .8; }
 .stock-no { font-family: var(--en); font-variant-numeric: lining-nums; font-size: 18px; color: var(--wood); letter-spacing: .15em; margin: 14px 0 0; }
 .stock-info h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; letter-spacing: .08em; margin: 4px 0 18px; }
 .stock-info dl { display: grid; grid-template-columns: 5em 1fr; margin: 0 0 24px; border-top: 1px solid var(--line); }
@@ -328,7 +343,8 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 .stock-info dt { color: var(--ink-soft); font-size: 14px; }
 .stock-info dd small { display: block; font-size: 13px; color: var(--ink-soft); }
 .stock-note { font-size: 14px; color: var(--ink-soft); }
-@media (max-width: 760px) { .stock-item { grid-template-columns: 1fr; gap: 20px; } }
+@media (max-width: 820px) { .stock-grid { grid-template-columns: 1fr 1fr; gap: 22px 10px; } .stock-name { font-size: 14px; letter-spacing: .02em; line-height: 1.5; } .stock-size { font-size: 11px; } .stock-price { font-size: 13px; } .stock-open .stock-no { font-size: 11px; } }
+@media (max-width: 760px) { .sd { padding: 0; align-items: stretch; } .sd-box { max-height: none; height: 100%; } .sd-body { grid-template-columns: 1fr; gap: 20px; } .stock-info h3 { font-size: 21px; } }
 .page-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 40px; border: 1px solid var(--ink); }
 .page-tabs button { font: inherit; font-family: var(--serif); font-size: 18px; letter-spacing: .1em; padding: 16px 10px; background: transparent; color: var(--ink); border: 0; cursor: pointer; }
 .page-tabs button + button { border-left: 1px solid var(--ink); }
