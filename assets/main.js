@@ -1,3 +1,10 @@
+// mail: the address is put together here, so robots that copy addresses from the HTML can't find it
+(() => {
+  const m = ['info', 'kukulife.jp'].join('@');
+  document.querySelectorAll('a[data-mail]').forEach(a => { a.href = 'mailto:' + m + a.dataset.mail; });
+  document.querySelectorAll('.em').forEach(s => { s.textContent = m; });
+})();
+
 // header: transparent over the hero, solid after it
 const header = document.getElementById('header');
 if (header && !header.classList.contains('on-light')) {
