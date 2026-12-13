@@ -77,7 +77,7 @@ if (filter) {
   const show = n => {
     i = (n + list.length) % list.length;
     const w = list[i], src = w.querySelector('img');
-    img.src = src.currentSrc || src.src; img.alt = src.alt;
+    img.src = src.getAttribute('src'); img.alt = src.alt;
     lb.querySelector('.cat').textContent = (w.querySelector('.cat') || {}).textContent || '';
     lb.querySelector('h3').textContent = (w.querySelector('h3') || {}).textContent || '';
     lb.querySelector('.lb-cap p').textContent = (w.querySelector('.place') || {}).textContent || '';
